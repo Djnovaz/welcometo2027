@@ -17,7 +17,22 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Time
 button{font:inherit}
 .site-header{position:sticky;top:0;z-index:20;background:#fff8efed;backdrop-filter:blur(12px);border-bottom:1px solid #ead9ce}
 .header-inner{max-width:1120px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{font-size:1.2rem;color:var(--rose);font-weight:bold;white-space:nowrap}
+/*.brand{font-size:1.2rem;color:var(--rose);font-weight:bold;white-space:nowrap}*/
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.2rem;
+    color: var(--rose);
+    font-weight: bold;
+}
+
+.brand-text {
+    display: block;
+    line-height: 1.4;
+    text-align: left;
+    min-width: 0;
+}
 nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 nav button{border:0;background:transparent;color:var(--brown);padding:9px 11px;border-radius:22px;cursor:pointer;font-size:.92rem}
 nav button.active,nav button:hover{background:var(--pink);color:#81465a}
@@ -189,9 +204,20 @@ footer{text-align:center;padding:25px;color:#a28b7c;font-size:.88rem}
         gap: 8px;
     }
 
-    .brand {
-        font-size: 1.1rem;
-        white-space: normal;
+     .brand {
+        width: 100%;
+        justify-content: center;
+        font-size: 1rem;
+    }
+
+    .brand-text {
+        flex: 1;
+        text-align: left;
+    }
+
+    .mouse-ears {
+        flex-shrink: 0;
+        margin: 0;
     }
 
     nav {
@@ -310,11 +336,52 @@ footer{text-align:center;padding:25px;color:#a28b7c;font-size:.88rem}
 }
 
 /* Extra small phones */
-@media screen and (max-width: 380px) {
+@media screen and (max-width: 430px) {
+
+    .header-inner {
+        width: 100%;
+        padding: 10px 14px;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .brand {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        font-size: 1rem;
+        line-height: 1.4;
+        white-space: normal;
+        gap: 8px;
+    }
+
+    .brand-text {
+        display: block;
+        flex: 0 1 auto;
+        max-width: 280px;
+        text-align: left;
+        line-height: 1.4;
+    }
+
+    .mouse-ears {
+        flex-shrink: 0;
+        width: 42px;
+        height: 34px;
+        margin: 0;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 3px;
+    }
 
     nav button {
-        font-size: 10px;
-        padding: 7px 6px;
+        font-size: 11px;
+        padding: 8px 7px;
     }
 
     .slide {
@@ -325,17 +392,13 @@ footer{text-align:center;padding:25px;color:#a28b7c;font-size:.88rem}
         font-size: 1.7rem;
     }
 
-    .mouse-ears {
-        transform: scale(0.8);
-    }
 }
-
 </style>
 </head>
 <body>
 <header class="site-header">
  <div class="header-inner">
-  <div class="brand"><span class="mouse-ears"><i></i></span> A little place for My Dear Princess</div>
+  <div class="brand"><span class="mouse-ears"><i></i></span><span class="brand-text">A little place for My Dear Princess</span></div>
   <nav aria-label="Main navigation">
    <button class="active" data-page="home">Home</button>
    <button data-page="wish">A Warm Wish</button>
